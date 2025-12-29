@@ -26,9 +26,30 @@ export const ShopProvider = ({ children }) => {
     });
   };
 
+  const removeFromCart = (id) => {
+    setCart((prev) => prev.filter((item) => item.id !== id));
+  };
+
+  const updateQty = (id, qty) => {
+    if (qty < 1) return;
+    setCart((prev) =>
+      prev.map((item) => (item.id === id ? { ...item, qty } : item))
+    );
+  };
+
+  const clearCart = () => setCart([]);
+
   return (
     <ShopContext.Provider
-      value={{ favorites, cart, toggleFavorite, addToCart }}
+      value={{
+        favorites,
+        cart,
+        toggleFavorite,
+        addToCart,
+        removeFromCart,
+        updateQty,
+        clearCart,
+      }}
     >
       {children}
     </ShopContext.Provider>

@@ -3,6 +3,10 @@ import { textColors } from "../../theme";
 
 export const Wrapper = styled.section`
   padding: 30px 0 80px;
+
+  @media (max-width: 340px) {
+    padding: 20px 0 40px;
+  }
 `;
 
 export const TopRow = styled.div`
@@ -15,12 +19,22 @@ export const TopRow = styled.div`
     flex-direction: column;
     gap: 20px;
   }
+
+  @media (max-width: 340px) {
+    flex-direction: column;
+    gap: 12px;
+  }
 `;
 
 export const Title = styled.h1`
   font-size: 48px;
   font-weight: 700;
   color: ${textColors.primary};
+
+  @media (max-width: 340px) {
+    font-size: 24px;
+    line-height: 1.2;
+  }
 `;
 
 export const RightInfo = styled.div`
@@ -34,42 +48,43 @@ export const RightInfo = styled.div`
     margin-bottom: 6px;
     color: ${textColors.primary};
   }
+
+  @media (max-width: 340px) {
+    font-size: 13px;
+    strong {
+      font-size: 16px;
+    }
+  }
 `;
 
 export const MapWrapper = styled.div`
-  margin-top: 40px;
+  margin-top: 30px;
   border-radius: 16px;
   overflow: hidden;
-  position: relative;
 `;
 
 export const MapImage = styled.img`
   width: 100%;
-  height: 420px;
+  height: 220px;
   object-fit: cover;
   display: block;
+
+  @media (max-width: 340px) {
+    height: 200px;
+  }
 `;
 
 export const InfoCard = styled.div`
-  position: absolute;
-  left: 50%;
-  bottom: 24px;
-  transform: translateX(-50%);
+  display: grid;
+  gap: 12px;
+  margin-top: 16px;
   background: #fff;
   border-radius: 16px;
-  padding: 24px 32px;
-  display: grid;
-  grid-template-columns: repeat(4, auto);
-  gap: 40px;
-  align-items: center;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  padding: 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
 
-  @media (max-width: 900px) {
-    grid-template-columns: 1fr;
-    gap: 16px;
-    width: calc(100% - 32px);
-    left: 16px;
-    transform: none;
+  @media (max-width: 340px) {
+    padding: 14px;
   }
 `;
 
@@ -80,8 +95,15 @@ export const InfoItem = styled.div`
   strong {
     display: block;
     font-size: 16px;
-    margin-bottom: 6px;
+    margin-bottom: 4px;
     color: ${textColors.primary};
+  }
+
+  @media (max-width: 340px) {
+    font-size: 13px;
+    strong {
+      font-size: 15px;
+    }
   }
 `;
 
@@ -94,8 +116,14 @@ export const Button = styled.button`
   cursor: pointer;
   font-size: 14px;
   white-space: nowrap;
+  margin-top: 10px;
 
   &:hover {
     opacity: 0.9;
+  }
+
+  @media (max-width: 340px) {
+    font-size: 13px;
+    padding: 8px 20px;
   }
 `;

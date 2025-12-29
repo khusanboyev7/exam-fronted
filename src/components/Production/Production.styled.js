@@ -31,7 +31,6 @@ export const ProductionText = styled.div`
     font-size: 16px;
     line-height: 1.65;
 
-    /* 👇 TO‘QROQ QILINDI */
     color: #2b2b2b;
     font-weight: 500;
 

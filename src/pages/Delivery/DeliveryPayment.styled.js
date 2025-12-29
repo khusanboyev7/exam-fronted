@@ -3,6 +3,10 @@ import { textColors } from "../../theme";
 
 export const Wrapper = styled.section`
   padding: 30px 0 60px;
+
+  @media (max-width: 340px) {
+    padding: 20px 0 40px;
+  }
 `;
 
 export const TopContent = styled.div`
@@ -14,6 +18,13 @@ export const TopContent = styled.div`
   @media (max-width: 900px) {
     grid-template-columns: 1fr;
   }
+
+  @media (max-width: 340px) {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-top: 20px;
+  }
 `;
 
 export const LeftTitle = styled.h1`
@@ -21,6 +32,12 @@ export const LeftTitle = styled.h1`
   font-weight: 700;
   line-height: 1.1;
   color: ${textColors.primary};
+
+  @media (max-width: 340px) {
+    font-size: 24px;
+    line-height: 1.2;
+    text-align: left;
+  }
 `;
 
 export const RightText = styled.div`
@@ -41,6 +58,23 @@ export const RightText = styled.div`
     line-height: 1.6;
     color: #555;
   }
+
+  @media (max-width: 340px) {
+    h3 {
+      font-size: 16px;
+      margin-bottom: 10px;
+    }
+
+    h4 {
+      font-size: 14px;
+      margin: 16px 0 6px;
+    }
+
+    p {
+      font-size: 13px;
+      line-height: 1.5;
+    }
+  }
 `;
 
 export const MapBlock = styled.div`
@@ -53,5 +87,13 @@ export const MapBlock = styled.div`
     height: 400px;
     object-fit: cover;
     display: block;
+  }
+
+  @media (max-width: 340px) {
+    margin-top: 30px;
+
+    img {
+      height: 220px;
+    }
   }
 `;

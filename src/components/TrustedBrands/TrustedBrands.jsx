@@ -1,10 +1,8 @@
 import React from "react";
-import {
-  BrandsWrapper,
-  BrandsHeader,
-  BrandsGrid,
-  BrandCard,
-} from "./TrustedBrands.styled";
+import { Swiper, SwiperSlide } from "swiper/react";
+import "swiper/css/bundle";
+
+import { BrandsWrapper, BrandsHeader, BrandCard } from "./TrustedBrands.styled";
 
 import { brandsData } from "./Data";
 
@@ -14,20 +12,35 @@ function TrustedBrands() {
       <div className="container">
         <BrandsHeader>
           <h2>Только проверенные бренды</h2>
-
           <div className="controls">
             <button>←</button>
             <button>→</button>
           </div>
         </BrandsHeader>
 
-        <BrandsGrid>
+        <Swiper
+          slidesPerView={1}
+          spaceBetween={16}
+          grabCursor={true}
+          loop={true}
+          resistanceRatio={0}
+          breakpoints={{
+            500: {
+              slidesPerView: 2,
+            },
+            900: {
+              slidesPerView: 4,
+            },
+          }}
+        >
           {brandsData.map((brand) => (
-            <BrandCard key={brand.id}>
-              <img src={brand.logo} alt="brand" />
-            </BrandCard>
+            <SwiperSlide key={brand.id}>
+              <BrandCard>
+                <img src={brand.logo} alt="brand" />
+              </BrandCard>
+            </SwiperSlide>
           ))}
-        </BrandsGrid>
+        </Swiper>
       </div>
     </BrandsWrapper>
   );

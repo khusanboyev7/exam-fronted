@@ -18,7 +18,6 @@ function AboutCompany() {
 
   return (
     <>
-      {/* ASOSIY CONTENT */}
       <AboutWrapper className="container">
         <Breadcrumbs crumbs={crumbs} />
 
@@ -72,7 +71,6 @@ function AboutCompany() {
         </AboutContent>
       </AboutWrapper>
 
-      {/* BRANDS + BLOG (HOME BILAN BIR XIL) */}
       <HomeSections />
     </>
   );

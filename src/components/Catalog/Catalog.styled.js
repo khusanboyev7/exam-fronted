@@ -3,6 +3,29 @@ import { textColors, bgColors } from "../../theme";
 
 export const CatalogWrapper = styled.section`
   margin-top: 40px;
+
+  .mobile-catalog {
+    display: none;
+    width: 100%;
+  }
+
+  /* 🔥 Swiper FIX */
+  .mobile-catalog .swiper {
+    width: 100%;
+    overflow: visible;
+  }
+
+  .mobile-catalog .swiper-slide {
+    height: auto;
+  }
+
+  @media (max-width: 330px) {
+    margin-top: 24px;
+
+    .mobile-catalog {
+      display: block;
+    }
+  }
 `;
 
 export const CatalogHeader = styled.div`
@@ -25,18 +48,32 @@ export const CatalogHeader = styled.div`
     cursor: pointer;
     font-weight: 600;
   }
+
+  @media (max-width: 330px) {
+    h2 {
+      font-size: 20px;
+    }
+
+    button {
+      padding: 6px 12px;
+      font-size: 12px;
+    }
+  }
 `;
 
 export const CatalogGrid = styled.div`
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(420px, 1fr));
   gap: 20px;
+
+  @media (max-width: 330px) {
+    display: none;
+  }
 `;
 
 export const CatalogCard = styled.div`
   width: 420px;
   height: 250px;
-
   background-color: #f5f5f5;
   border-radius: 16px;
   padding: 24px;
@@ -66,5 +103,26 @@ export const CatalogCard = styled.div`
     max-width: 160px;
     max-height: 200px;
     object-fit: contain;
+  }
+
+  /* 📱 Mobile card */
+  @media (max-width: 330px) {
+    width: 100%;
+    min-width: 0;
+    height: 150px;
+    padding: 12px;
+
+    h3 {
+      font-size: 13px;
+    }
+
+    span {
+      font-size: 11px;
+    }
+
+    img {
+      max-width: 70px;
+      max-height: 100px;
+    }
   }
 `;

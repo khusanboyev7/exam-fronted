@@ -2,7 +2,7 @@ import styled from "styled-components";
 import { textColors, bgColors } from "../../theme";
 
 export const WhyWrapper = styled.section`
-  padding: 30px 0; /* 👈 Catalog pastidan 20–30px */
+  padding: 30px 0; 
 `;
 
 export const WhyHeader = styled.div`

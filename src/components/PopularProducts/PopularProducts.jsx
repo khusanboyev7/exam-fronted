@@ -20,6 +20,10 @@ function PopularProducts() {
 
   const isFav = (id) => favorites.some((p) => p.id === id);
 
+  const goToDetail = (id) => {
+    navigate(`/product/${id}`);
+  };
+
   return (
     <PopularWrapper>
       <div className="container">
@@ -31,9 +35,15 @@ function PopularProducts() {
         <ProductsGrid>
           {productsData.map((item) => (
             <ProductCard key={item.id}>
+            
               <button
                 className={`favorite ${isFav(item.id) ? "active" : ""}`}
-                onClick={() => toggleFavorite(item)}
+                onClick={(e) => {
+                  e.stopPropagation(); // Bu juda muhim!
+                  toggleFavorite(item);
+                }}
+                aria-label="Toggle Favorite"
+                type="button"
               >
                 <HeartIcon
                   width={18}
@@ -42,8 +52,18 @@ function PopularProducts() {
                 />
               </button>
 
-              <img src={item.image} alt={item.title} />
+              {/* 🖼 IMAGE */}
+              <img
+                src={item.image}
+                alt={item.title}
+                onClick={(e) => {
+                  e.stopPropagation(); // Muhim! Boshlang'ich event tarqalishini to'xtatadi
+                  goToDetail(item.id);
+                }}
+                style={{ cursor: "pointer" }}
+              />
 
+              {/* 📝 TITLE */}
               <p className="title">{item.title}</p>
 
               <PriceBlock>
@@ -52,7 +72,17 @@ function PopularProducts() {
                   <span className="price">{item.price}</span>
                 </div>
 
-                <button className="cart" onClick={() => addToCart(item)}>
+                {/* 🛒 CART */}
+                <button
+                  className="cart"
+                  onClick={(e) => {
+                    e.stopPropagation(); // Muhim! Boshlang'ich event tarqalishini to'xtatadi
+                    addToCart(item);
+                    navigate("/korzina");
+                  }}
+                  aria-label="Add to Cart"
+                  type="button"
+                >
                   <CartIcon width={18} height={18} color="#fff" />
                 </button>
               </PriceBlock>

@@ -12,7 +12,7 @@ import {
   ImageBlock,
 } from "./HeroSlider.styled";
 
-import lamp from "../../assets/slider/lamp1.png"; // 1 TA RASM
+import lamp from "../../assets/slider/lamp1.png"; 
 
 function HeroSlider() {
   return (

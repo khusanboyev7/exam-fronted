@@ -2,7 +2,7 @@ import styled from "styled-components";
 import { textColors, bgColors } from "../../theme";
 
 export const BlogWrapper = styled.section`
-  padding: 40px 0;
+  padding: 40px 0 70px; 
 `;
 
 export const BlogHeader = styled.div`
@@ -22,7 +22,6 @@ export const BlogHeader = styled.div`
     border: 1px solid ${bgColors.primary};
     padding: 10px 18px;
     border-radius: 100px;
-    cursor: pointer;
     font-weight: 600;
     color: ${textColors.primary};
     text-decoration: none;

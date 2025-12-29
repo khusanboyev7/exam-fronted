@@ -7,7 +7,7 @@ function HomeSections() {
   return (
     <>
       <TrustedBrands />
-      <Blog data={blogData} limit={3} showHeader={true} />
+      <Blog data={blogData.slice(0, 3)} />
     </>
   );
 }

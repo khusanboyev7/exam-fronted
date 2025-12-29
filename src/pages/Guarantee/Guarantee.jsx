@@ -18,10 +18,9 @@ function Guarantee() {
       <Breadcrumbs crumbs={crumbs} />
 
       <TopContent>
-        {/* LEFT */}
+   
         <LeftTitle>Гарантии</LeftTitle>
 
-        {/* RIGHT */}
         <RightContent>
           <h3>Обмен и возврат по желанию покупателя</h3>
           <p>

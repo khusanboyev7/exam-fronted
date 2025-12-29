@@ -56,7 +56,6 @@ function DeliveryPayment() {
         </RightText>
       </TopContent>
 
-      {/* MAP */}
       <MapBlock>
         <img src={mapImage} alt="Карта доставки" />
       </MapBlock>

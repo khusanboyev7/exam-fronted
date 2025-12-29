@@ -1,4 +1,6 @@
 import React, { useState } from "react";
+import { useShop } from "../../Context/ShopContext";
+
 import {
   CartWrapper,
   Title,
@@ -21,43 +23,18 @@ import {
   Agree,
 } from "./Cart.styled";
 
-import productImg from "../../assets/products/product.png";
-
-const initialCart = [
-  {
-    id: 1,
-    title: "Встраиваемый Светильник Novotech",
-    price: 6399,
-    article: "RAD-COMBO-50/XXX/230/XXX",
-    qty: 1,
-    image: productImg,
-  },
-  {
-    id: 2,
-    title: "Встраиваемый Светильник Novotech",
-    price: 6399,
-    article: "RAD-COMBO-50/XXX/230/XXX",
-    qty: 1,
-    image: productImg,
-  },
-];
-
 const CartPage = () => {
-  const [cart, setCart] = useState(initialCart);
+  const { cart, updateQty, removeFromCart, clearCart } = useShop();
   const [agree, setAgree] = useState(false);
 
-  const inc = (id) =>
-    setCart(cart.map((i) => (i.id === id ? { ...i, qty: i.qty + 1 } : i)));
-
-  const dec = (id) =>
-    setCart(
-      cart.map((i) => (i.id === id && i.qty > 1 ? { ...i, qty: i.qty - 1 } : i))
-    );
-
-  const remove = (id) => setCart(cart.filter((i) => i.id !== id));
+  // ✅ PRICE STRING → NUMBER
+  const getPriceNumber = (price) => {
+    if (typeof price === "number") return price;
+    return Number(price.replace(/\s/g, "").replace("₽", ""));
+  };
 
   const productsSum = cart.reduce(
-    (sum, item) => sum + item.price * item.qty,
+    (sum, item) => sum + getPriceNumber(item.price) * item.qty,
     0
   );
 
@@ -65,18 +42,18 @@ const CartPage = () => {
   const total = productsSum + delivery;
 
   const buyHandler = () => {
+    if (!cart.length) {
+      alert("Корзина пуста 🛒");
+      return;
+    }
+
     if (!agree) {
       alert("Подтвердите согласие на обработку данных");
       return;
     }
 
-    if (!cart.length) {
-      alert("Корзина пуста");
-      return;
-    }
-
-    alert("✅ Заказ успешно оформлен!");
-    setCart([]);
+    alert(`✅ Заказ оформлен!\nСумма: ${total.toLocaleString()} ₽`);
+    clearCart();
     setAgree(false);
   };
 
@@ -93,31 +70,43 @@ const CartPage = () => {
           <span />
         </CartHead>
 
+        {cart.length === 0 && (
+          <p style={{ padding: "20px" }}>Корзина пуста 🛒</p>
+        )}
+
         {cart.map((item) => (
           <CartRow key={item.id}>
             <ProductImg src={item.image} />
 
             <ProductInfo>
               <h4>{item.title}</h4>
-              <b>{item.price.toLocaleString()} ₽</b>
+              <b>{getPriceNumber(item.price).toLocaleString()} ₽</b>
             </ProductInfo>
 
-            <Article>{item.article}</Article>
+            <Article>{item.article || "—"}</Article>
 
             <QtyBox>
-              <button onClick={() => dec(item.id)}>-</button>
+              <button
+                onClick={() => updateQty(item.id, item.qty - 1)}
+                disabled={item.qty <= 1}
+              >
+                -
+              </button>
+
               <span>{item.qty}</span>
-              <button onClick={() => inc(item.id)}>+</button>
+
+              <button onClick={() => updateQty(item.id, item.qty + 1)}>
+                +
+              </button>
             </QtyBox>
 
-            <DeleteBtn onClick={() => remove(item.id)}>🗑</DeleteBtn>
+            <DeleteBtn onClick={() => removeFromCart(item.id)}>🗑</DeleteBtn>
           </CartRow>
         ))}
       </CartBox>
 
       <OrderBox>
         <h2>Оформление</h2>
-
         <Inputs>
           <input placeholder="ФИО" />
           <input placeholder="Телефон" />
@@ -144,7 +133,9 @@ const CartPage = () => {
 
         <Total>{total.toLocaleString()} ₽</Total>
 
-        <BuyBtn onClick={buyHandler}>Купить</BuyBtn>
+        <BuyBtn disabled={!cart.length} onClick={buyHandler}>
+          Купить
+        </BuyBtn>
 
         <Agree>
           <input
@@ -152,7 +143,7 @@ const CartPage = () => {
             checked={agree}
             onChange={(e) => setAgree(e.target.checked)}
           />
-          <span>Я согласен на обработку моих персональных данных</span>
+          <span>Я согласен на обработку персональных данных</span>
         </Agree>
       </PaymentBox>
     </CartWrapper>

@@ -4,10 +4,9 @@ export const useAppNavigation = () => {
   const navigate = useNavigate();
 
   return {
-    // Home
+
     boshSahifa: () => navigate("/"),
 
-    // Navbar Top
     kompaniya: () => navigate("/o-kompanii"),
     dostavka: () => navigate("/dostavka"),
     vozvrat: () => navigate("/vozvrat"),
@@ -15,7 +14,6 @@ export const useAppNavigation = () => {
     kontaktlar: () => navigate("/kontakty"),
     blog: () => navigate("/blog"),
 
-    // Navbar Main
     katalog: () => navigate("/katalog"),
     korzina: () => navigate("/korzina"),
     favorites: () => navigate("/favorites"),

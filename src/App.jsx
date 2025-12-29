@@ -12,11 +12,14 @@ import Contacts from "./pages/Contact/Contact";
 import BlogPage from "./pages/Blog/BlogPage";
 import CartPage from "./pages/Cart/CartPage";
 import FavoritesPage from "./pages/Favorites/FavoritesPage";
+import Search from "./pages/Search/Search";
+import NotFound from "./pages/NotFound/NotFound";
+import ProductDetail from "./pages/Product/ProductDetail"; 
+import PopularProducts from "./components/PopularProducts/PopularProducts";
 
 function App() {
   return (
     <Routes>
-      {/* Home */}
       <Route
         path="/"
         element={
@@ -25,8 +28,6 @@ function App() {
           </MainLayout>
         }
       />
-
-      {/* Catalog */}
       <Route
         path="/katalog"
         element={
@@ -35,8 +36,6 @@ function App() {
           </MainLayout>
         }
       />
-
-      {/* Company */}
       <Route
         path="/o-kompanii"
         element={
@@ -45,8 +44,6 @@ function App() {
           </MainLayout>
         }
       />
-
-      {/* Delivery */}
       <Route
         path="/dostavka"
         element={
@@ -55,8 +52,6 @@ function App() {
           </MainLayout>
         }
       />
-
-      {/* Return */}
       <Route
         path="/vozvrat"
         element={
@@ -65,8 +60,6 @@ function App() {
           </MainLayout>
         }
       />
-
-      {/* Guarantee */}
       <Route
         path="/garantii"
         element={
@@ -75,8 +68,6 @@ function App() {
           </MainLayout>
         }
       />
-
-      {/* Contacts */}
       <Route
         path="/kontakty"
         element={
@@ -85,8 +76,6 @@ function App() {
           </MainLayout>
         }
       />
-
-      {/* Blog */}
       <Route
         path="/blog"
         element={
@@ -96,7 +85,6 @@ function App() {
         }
       />
 
-      {/* Favorites */}
       <Route
         path="/favorites"
         element={
@@ -105,8 +93,6 @@ function App() {
           </MainLayout>
         }
       />
-
-      {/* Cart */}
       <Route
         path="/korzina"
         element={
@@ -115,6 +101,26 @@ function App() {
           </MainLayout>
         }
       />
+
+      <Route
+        path="/search"
+        element={
+          <MainLayout>
+            <Search />
+          </MainLayout>
+        }
+      />
+
+      <Route
+        path="/product/:id"
+        element={
+          <MainLayout>
+        <ProductDetail/>
+          </MainLayout>
+        }
+      />
+
+      <Route path="*" element={<NotFound />} />
     </Routes>
   );
 }

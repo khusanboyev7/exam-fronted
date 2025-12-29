@@ -13,10 +13,9 @@ function Return() {
       <Breadcrumbs crumbs={crumbs} />
 
       <TopContent>
-        {/* LEFT */}
+ 
         <LeftTitle>Возврат</LeftTitle>
 
-        {/* RIGHT */}
         <RightContent>
           <h3>Обмен и возврат по желанию покупателя</h3>
           <p>
